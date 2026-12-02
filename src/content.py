@@ -212,7 +212,7 @@ FEE_ROWS = [("Snöröjning",1800),("Sophämtning",1400),("Renhållning & städda
 
 def fee_chart():
     mx = max(v for _, v in FEE_ROWS)
-    rows = "".join(f'<div class="bar"><span>{k}</span><i style="--w:{v/mx*100:.0f}%"></i><b>≈ {v:,} kr</b></div>'.replace(",", " ") for k, v in FEE_ROWS)
+    rows = "".join(f'<div class="bar"><span>{k}</span><i style="--w:{v/mx*100:.0f}%"></i><b>≈ {format(v, ",").replace(",", " ")} kr</b></div>' for k, v in FEE_ROWS)
     return f'<div class="bars">{rows}</div><p class="note">Ungefärlig fördelning per hus av avgiften exklusive moms (8 000 kr), baserad på utfallet 2025/26. Avrundade belopp.</p>'
 
 PAGES["ny-har"] = dict(
