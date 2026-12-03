@@ -214,10 +214,8 @@ PAGES["dokument"] = dict(
  <a href="../pdf/sopsortering.pdf"><b>Sopsortering vid kärlen</b><span>Informationsblad, A4</span><em>PDF</em></a>
  <a href="../pdf/valkommen-till-varingen.pdf"><b>Faktablad för nyinflyttade</b><span>Det viktigaste om föreningen på två sidor</span><em>PDF</em></a>
  <a href="../pdf/valt-infoblad-laddare.pdf"><b>Laddstolpar, infoblad från Vålt</b><span>Kom igång, abonnemang och support</span><em>PDF</em></a>
- <h3>Årsstämma 2026</h3>
- <a class="soon"><b>Kallelse med bilagor</b><span>Stämma 28 september 2026, Täby gård{tbd("PDF saknas: kallelse årsstämma 2026", "")}</span><em>Kommer</em></a>
+ <h3>Årsstämma</h3>
  <a class="soon"><b>Protokoll årsstämma 2026</b><span>Publiceras när det är justerat{tbd("PDF saknas: protokoll årsstämma 2026", "")}</span><em>Kommer</em></a>
- <a class="soon"><b>Underhålls- och förnyelseplan</b><span>2026/27{tbd("PDF saknas: underhållsplan 2026/27", "")}</span><em>Kommer</em></a>
  <h3>Arkiv</h3>
  <a href="https://varinge.wordpress.com/" rel="noopener"><b>Gamla hemsidan</b><span>varinge.wordpress.com – protokoll och inlägg 2011–2014</span><em>Länk</em></a>
 </div>

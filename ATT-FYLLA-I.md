@@ -10,7 +10,5 @@ Visas för medlemmar som 'Information kommer'. Lägg till ?todo i adressen (t.ex
 - [ ] Bredband: leverantör, hastigheter, hur man beställer
 - [ ] Bekräfta att inget eget abonnemang behövs för grundutbudet
 - [ ] PDF saknas: parkeringsregler
-- [ ] PDF saknas: kallelse årsstämma 2026
 - [ ] PDF saknas: protokoll årsstämma 2026
-- [ ] PDF saknas: underhållsplan 2026/27
 - [ ] Regel för fördelning av avgiften vid tillträde
