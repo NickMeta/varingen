@@ -2,8 +2,13 @@
 """Gemensamt innehåll för alla fyra designförslagen.
 Allt som står inom <span class="tbd">…</span> är uppgifter som styrelsen behöver fylla i eller bekräfta."""
 
-def tbd(t):
-    return f'<span class="tbd">{t}</span>'
+TODO = []
+def tbd(note, shown="Information kommer"):
+    """Uppgift som saknas. Medlemmarna ser 'shown' (diskret). Styrelsen ser 'note' gulmarkerad
+    genom att lägga till ?todo i adressen. Alla anteckningar listas även i ATT-FYLLA-I.md."""
+    TODO.append(note)
+    n = note.replace('"', "'")
+    return f'<span class="tbd" data-todo="{n}" title="Saknas: {n}">{shown}</span>'
 
 ICONS = {
  "hem": '<path d="M3 11l9-8 9 8"/><path d="M5 9v12h14V9"/>',
@@ -83,7 +88,7 @@ PAGES["sophantering"] = dict(
  <div><b>Grovavfall, möbler, mycket kartong</b><span>Återvinningscentral / städdagens container</span></div>
 </div>
 {callout('Tänk på det här', ul(["Släng aldrig om kärlet är fullt – vänta till efter tömning eller använd ett annat kärl.","Ställ inget bredvid eller ovanpå kärlet. Det lockar fåglar och råttor.","Använd väl knutna påsar, inte stora sopsäckar. Stäng locket.","Osäker? Kolla Täbys sorteringsguide. Styrelsen är ingen skräppolis – vi hjälps åt."]), "warn")}
-{facts([("Hämtas av","Verdis (rullkärl)"),("Tömningsdag", tbd("Fastställs – fylls i")),("Sorteringsguide",'<a href="https://www.taby.se" rel="noopener">taby.se</a> → Avfall och återvinning'),("Frågor","Din grändvärd eller styrelsen")])}
+{facts([("Hämtas av","Verdis (rullkärl)"),("Tömningsdag", tbd("Tömningsdag för sopkärlen")),("Sorteringsguide",'<a href="https://www.taby.se" rel="noopener">taby.se</a> → Avfall och återvinning'),("Frågor","Din grändvärd eller styrelsen")])}
 """)
 
 PAGES["parkering"] = dict(
@@ -94,6 +99,7 @@ PAGES["parkering"] = dict(
  {card("Här får du inte parkera", "<p>I gränderna (bara i- och urlastning), längs grönområden och framför garagen.</p><p><b>Gästparkeringarna</b> är till för våra gäster. Parkera din egen bil på din plats eller i garaget.</p>", "no")}
  {card("Om allt är fullt", "<p>Parkera uppe på vägen enligt Täby kommuns regler (datumparkering).</p>")}
 </div>
+{callout("Nya parkeringsplatser gäller nu", "<p>Styrelsen har skickat ut en karta med varje hushålls parkeringsplats, och de nya platserna gäller omgående. Saknar du kartan? Kontakta styrelsen på varingen@proton.me.</p><p><b>Respektera gästparkeringarna.</b> De är till för allas gäster, inte för boendes privata bilar eller släpvagnar.</p>")}
 <h2>Snöröjning av din plats</h2>
 <p>Föreningens entreprenör sköter den generella snöröjningen i området. Utöver det <b>ansvarar varje hushåll för att skotta sin egen märkta plats</b>. För omärkta platser fördelar grändvärdarna uppgiften.</p>
 {callout("Brandrisk i garagen", "<p>Förvara inte brandfarliga ämnen eller stora mängder saker i garagen.</p>", "warn")}
@@ -101,15 +107,29 @@ PAGES["parkering"] = dict(
 """)
 
 PAGES["laddstolpar"] = dict(
- lead="Laddstolparna är nu i drift, och alla hushåll kan ladda elbilen hemma på gården. Information om hur det fungerar har skickats till alla medlemmar och läggs snart in här.",
+ lead="Nu har vi fungerande laddstolpar i Väringen, och det är fritt fram att ladda bilen hemma på gården. Laddarna drivs av Vålt, och föreningen har ett service- och supportavtal med dem.",
  body=f"""
-{facts([("Engångsavgift","12 000 kr per hushåll (enligt budget 2026/27)"),("Status","I drift sedan november 2026"),("Så laddar du", tbd("Instruktion: app/tagg, hur man startar – fylls i")),("Elkostnad", tbd("Hur elen debiteras – fylls i")),("Felanmälan", tbd("Kontakt vid fel – fylls i"))])}
-<h2>Regler för laddning</h2>
-{ul(["Ladda bara vid föreningens laddpunkter.","Dra aldrig sladd från huset över gångvägar eller gemensamma ytor.", "Flytta bilen när den är färdigladdad om laddpunkten delas. " + tbd("bekräfta"), "Egen laddbox? Prata med styrelsen innan du gör något."], "list check")}
-<h2>Vanliga frågor</h2>
-<details><summary>Vad kostar det att ladda?</summary><p>{tbd("Fylls i när avtalet för debitering är klart.")}</p></details>
-<details><summary>Måste jag betala engångsavgiften om jag inte har elbil?</summary><p>Avgiften gäller varje hushåll enligt det förslag som lades fram till årsstämman 2026. {tbd("Bekräfta mot stämmoprotokollet.")}</p></details>
-<details><summary>Vem kontaktar jag om laddaren inte fungerar?</summary><p>{tbd("Leverantör/serviceavtal – fylls i.")} Under tiden: hör av dig till styrelsen.</p></details>
+{facts([("Leverantör","Vålt (app: Vålt Charge)"),("Effekt","Upp till 22 kW, men effekten delas och styrs av lastbalansering"),("Engångsavgift","12 000 kr per hushåll. Laddplatsen aktiveras när avgiften är betald."),("Support","QR-koden på laddaren eller info@kontaktvolt.se")])}
+<div class="pdfbar"><a class="btn btn-pdf" href="../pdf/valt-infoblad-laddare.pdf">{icon("dokument",18)}<span>Ladda ned Vålts infoblad (PDF)</span></a></div>
+<h2>Så kommer du igång</h2>
+<ol class="welcome">
+ <li><b>Registrera ett konto.</b> Skanna QR-koden på laddaren eller gå till vålt.se/rdk. Välj anläggningen <i>Väringen</i> (sök bara på Väringen) och ange ditt riktiga namn, så att vi kan se att kontot hör till samfälligheten.</li>
+ <li><b>Välj abonnemang.</b> Se tabellen nedan.</li>
+ <li><b>Vänta på aktiveringen.</b> Ladda ned appen Vålt Charge. Inom ungefär ett dygn får du ett mejl från Vålt med en länk där du slutför aktiveringen.</li>
+ <li><b>Logga in i appen</b> med din e-post och ditt lösenord. Anläggningssamfälligheten Väringen dyker då upp.</li>
+ <li><b>Lägg till betalkort.</b> Tryck på den gröna gubben uppe till höger, välj Betalningsmetoder och lägg till ditt kort. Du kan behöva bekräfta med BankID.</li>
+ <li><b>Börja ladda.</b> Koppla in kabeln, tryck på bilikonen och välj Starta laddning. Första gången kan det ta upp till en timme innan laddningen startar, och appen visar då att laddningen hanteras av lastbalanseringen. Det är normalt.</li>
+</ol>
+<h2>Abonnemang och pris</h2>
+<div class="table">
+ <div><b>Fast</b> <small style="font-weight:400;color:var(--muted)">passar dig med elbil</small><span>89 kr/mån + elpris</span></div>
+ <div><b>Rörlig</b> <small style="font-weight:400;color:var(--muted)">passar laddhybrid</small><span>45 öre/kWh + elpris</span></div>
+ <div><b>Motorvärmare</b> <small style="font-weight:400;color:var(--muted)">kräver adapter</small><span>Påslag per kWh + elpris</span></div>
+</div>
+<p class="note">Utöver abonnemanget betalar du för elen du laddar, inklusive föreningens påslag som just nu är 1,25 kr/kWh. Påslaget täcker nätavgifter, skatt och liknande så att föreningen inte går med förlust. Pengarna dras från ditt kort en gång i månaden.</p>
+<h2>Bra att veta</h2>
+{ul(["Laddarna går ibland offline en stund, ungefär som en telefon. Vänta några minuter så kommer de igång igen.","Bilarna och anläggningen mår bra av att ladda med lägre effekt under längre tid.","Laddboxarna har inget vanligt eluttag. Till motorvärmare behövs en adapter.","Dra aldrig sladd från huset över gångvägar eller gemensamma ytor.","Funderar du på egen laddbox? Prata med styrelsen först."], "list check")}
+{callout("Problem med laddningen?", "<p>Kontakta Vålts support via QR-koden på laddaren eller på info@kontaktvolt.se. Föreningens serviceavtal gör att vi kan ringa dem dygnet runt, och numret meddelas när styrelsen har fått det. Du kan också mejla styrelsen på varingen@proton.me.</p>")}
 """)
 
 PAGES["projekt"] = dict(
@@ -120,8 +140,8 @@ PAGES["projekt"] = dict(
 <ol class="steps">
  <li class="done"><b>2025/26</b><span>Projektering</span></li>
  <li class="now"><b>2026/27</b><span>Arbetsgrupp tar fram förslag</span></li>
- <li><b>{tbd("Datum")}</b><span>Förslag till beslut på stämma</span></li>
- <li><b>{tbd("Datum")}</b><span>Genomförande</span></li>
+ <li><b>{tbd("Datum för beslut om garageprojektet", "Senare")}</b><span>Förslag till beslut på stämma</span></li>
+ <li><b>{tbd("Datum för genomförande av garageprojektet", "Senare")}</b><span>Genomförande</span></li>
 </ol>
 <h2>Aktuella projekt</h2>
 <div class="projects">
@@ -131,7 +151,8 @@ PAGES["projekt"] = dict(
  <div><span class="chip soft">Utreds</span><b>Parkeringsskyltning</b><p>Alternativ och kostnader tas fram.</p></div>
 </div>
 <h2>Kallförrådet</h2>
-<p>I förrådet finns föreningens gemensamma redskap: motorgräsklippare, kompostkvarn, stegar, snöslädar, skottkärra, röjsåg med skyddsutrustning, krattor och mer. {tbd("Hur man lånar / var nyckeln finns")}</p>
+<p>Alla hushåll har en egen nyckel till kallförrådet. Där finns föreningens gemensamma redskap: gräsklippare, kompostkvarn, stegar, snöslädar, skottkärra, röjsåg med skyddsutrustning, krattor med mera.</p>
+{ul(["Glödlampor finns i förrådet om en lampa behöver bytas i gränden.","Bensin till gräsklipparen ska finnas i förrådet. Meddela styrelsen om den är slut.","Ställ tillbaka redskapen efter användning så att nästa granne hittar dem."], "list check")}
 """)
 
 PAGES["stadning"] = dict(
@@ -165,21 +186,21 @@ PAGES["grasklippning"] = dict(
 </div>
 {callout("Brandgatorna ska alltid vara framkomliga", "<p>Gränderna mellan huslängorna är brandgator. Räddningstjänsten måste kunna ta sig fram där om det börjar brinna. Därför får inget från hushållen stå där, till exempel cyklar, möbler, sopsäckar, ris eller annat skräp.</p><p>Står något i vägen, eller har det vuxit igen? <b>Säg till husägaren direkt eller meddela styrelsen</b> på varingen@proton.me.</p>", "warn")}
 <h2>Så fungerar schemat</h2>
-{ul(["Varje hushåll får en vecka och ett område, framsidan eller baksidan.","Du ansvarar för att klippningen blir gjord under din vecka.","Är du bortrest eller kan inte klippa? Byt vecka med ett annat hushåll.","Ett hushåll vilar varje år. " + tbd("bekräfta"),"Gräsklipparen står i kallförrådet. " + tbd("Var bensinen finns och hur utlägg ersätts")], "list check")}
+{ul(["Varje hushåll får en vecka och ett område, framsidan eller baksidan.","Du ansvarar för att klippningen blir gjord under din vecka.","Är du bortrest eller kan inte klippa? Byt vecka med ett annat hushåll.","Gräsklipparen står i kallförrådet, och där ska även bensin finnas. Meddela styrelsen om den är slut."], "list check")}
 <h2>Schema 2027</h2>
-<div class="table sched"><div class="sh"><b>Vecka</b><span>Framsidan + brandgator</span><span>Baksidan</span></div><div><b>v. 18</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 20</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 22</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 24</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 26</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 28</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 30</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 32</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 34</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 36</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 38</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 40</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div><div><b>v. 42</b><span>{tbd("hus")}</span><span>{tbd("hus")}</span></div></div>
-<p class="note">Styrelsen fastställer schemat inför säsongen, på samma sätt som grändvärdarna roterar. Klippningen infördes genom beslut på årsstämman 2010. Den gamla sidan hade klippning varannan vecka, vecka 18–42.</p>
+<div class="table sched"><div class="sh"><b>Vecka</b><span>Framsidan + brandgator</span><span>Baksidan</span></div><div><b>v. 18</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 20</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 22</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 24</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 26</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 28</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 30</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 32</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 34</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 36</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 38</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 40</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div><div><b>v. 42</b><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span><span>{tbd("Husnummer i gräsklippningsschemat 2027", "–")}</span></div></div>
+<p class="note">Styrelsen återkommer med schemat innan säsongen börjar. Klippningen infördes genom beslut på årsstämman 2010.</p>
 """)
 
 PAGES["tv-bredband"] = dict(
  lead="Kabel-TV från Telia ingår i årsavgiften och levereras via områdets centralantennanläggning.",
  body=f"""
 <div class="grid g3">
- {card("TV-utbud", f"<p>{tbd('Vilket paket/vilka kanaler som ingår – fylls i')}</p><p><a href='https://www.telia.se' rel='noopener'>Telias kanallista →</a></p>")}
- {card("Bredband", f"<p>{tbd('Leverantör, hastigheter och hur man beställer – fylls i')}</p>")}
+ {card("TV-utbud", f"<p>Vi återkommer med information om vilket utbud som ingår. {tbd('Vilket TV-paket och vilka kanaler som ingår', '')}</p>")}
+ {card("Bredband", f"<p>Vi återkommer med information om bredband. {tbd('Bredband: leverantör, hastigheter, hur man beställer', '')}</p>")}
  {card("Felanmälan", "<p>Fel i din egen utrustning: kontakta Telias kundservice.</p><p>Fel som gäller hela området: kontakta styrelsen.</p>")}
 </div>
-{callout("Bra att veta", f"<p>Kostnaden för TV ingår i avgiften – du behöver inte teckna eget abonnemang för grundutbudet. {tbd('Bekräfta')}</p>")}
+{callout("Bra att veta", f"<p>Kostnaden för kabel-TV ingår i årsavgiften. {tbd('Bekräfta att inget eget abonnemang behövs för grundutbudet', '')}</p>")}
 """)
 
 PAGES["dokument"] = dict(
@@ -189,12 +210,14 @@ PAGES["dokument"] = dict(
  <h3>Föreningen</h3>
  <a href="../pdf/stadgar.pdf"><b>Stadgar</b><span>Läsversion, ordagrant avskriven. Antagna vid årsstämman 1997-09-22</span><em>PDF</em></a>
  <a href="../pdf/stadgar-original.pdf"><b>Stadgar, original</b><span>Skannat original med underskrifter</span><em>PDF</em></a>
- <a href="../pdf/parkeringsregler.pdf"><b>Ordningsregler för parkering</b><span>Styrelsen</span><em>PDF</em></a>
+ <a class="soon"><b>Ordningsregler för parkering</b><span>Styrelsen{tbd("PDF saknas: parkeringsregler", "")}</span><em>Kommer</em></a>
  <a href="../pdf/sopsortering.pdf"><b>Sopsortering vid kärlen</b><span>Informationsblad, A4</span><em>PDF</em></a>
+ <a href="../pdf/valkommen-till-varingen.pdf"><b>Faktablad för nyinflyttade</b><span>Det viktigaste om föreningen på två sidor</span><em>PDF</em></a>
+ <a href="../pdf/valt-infoblad-laddare.pdf"><b>Laddstolpar, infoblad från Vålt</b><span>Kom igång, abonnemang och support</span><em>PDF</em></a>
  <h3>Årsstämma 2026</h3>
- <a href="../pdf/kallelse-arsstamma-2026.pdf"><b>Kallelse med bilagor</b><span>Stämma 28 september 2026, Täby gård</span><em>PDF</em></a>
- <a href="../pdf/protokoll-arsstamma-2026.pdf"><b>Protokoll årsstämma 2026</b><span>{tbd("Publiceras när det är justerat")}</span><em>PDF</em></a>
- <a href="../pdf/underhallsplan-2026.pdf"><b>Underhålls- och förnyelseplan</b><span>2026/27</span><em>PDF</em></a>
+ <a class="soon"><b>Kallelse med bilagor</b><span>Stämma 28 september 2026, Täby gård{tbd("PDF saknas: kallelse årsstämma 2026", "")}</span><em>Kommer</em></a>
+ <a class="soon"><b>Protokoll årsstämma 2026</b><span>Publiceras när det är justerat{tbd("PDF saknas: protokoll årsstämma 2026", "")}</span><em>Kommer</em></a>
+ <a class="soon"><b>Underhålls- och förnyelseplan</b><span>2026/27{tbd("PDF saknas: underhållsplan 2026/27", "")}</span><em>Kommer</em></a>
  <h3>Arkiv</h3>
  <a href="https://varinge.wordpress.com/" rel="noopener"><b>Gamla hemsidan</b><span>varinge.wordpress.com – protokoll och inlägg 2011–2014</span><em>Länk</em></a>
 </div>
@@ -218,6 +241,7 @@ def fee_chart():
 PAGES["ny-har"] = dict(
  lead="Varmt välkommen till Väringen! Vi är 28 hushåll som delar gård, lekpark och vardag. Här är det viktigaste att veta när du har flyttat in.",
  body=f"""
+<div class="pdfbar"><a class="btn btn-pdf" href="../pdf/valkommen-till-varingen.pdf">{icon("dokument",18)}<span>Ladda ned faktabladet för nyinflyttade (PDF)</span></a></div>
 <ol class="welcome">
  <li><b>Du är automatiskt medlem.</b> Alla som äger ett av de 28 husen ingår i samfälligheten, med lika andel.</li>
  <li><b>Hör av dig till styrelsen</b> på varingen@proton.me. Lämna namn, husnummer och e-post så att fakturor och information hamnar rätt.</li>
@@ -241,7 +265,7 @@ PAGES["maklare"] = dict(
 {facts([
  ("Förening","Anläggningssamfälligheten Väringen"),
  ("Gemensamhetsanläggning","Täby Väringen ga:1"),
- ("Organisationsnummer", tbd("Bekräftas av styrelsen")),
+ ("Organisationsnummer", "717900-0299"),
  ("Fastigheter","28 radhus (Väringen 1–28), lika andelstal"),
  ("Adresser","Runslingan 1–11, Täby kyrkby"),
  ("Årsavgift 2026/27","10 000 kr per fastighet inkl. moms, faktureras kvartalsvis. Kabel-TV och sophämtning ingår."),
@@ -253,7 +277,7 @@ PAGES["maklare"] = dict(
  ("Kontakt","Styrelsen: varingen@proton.me"),
 ])}
 <h2>Vid ägarbyte</h2>
-{ul(["Säljaren meddelar styrelsen tillträdesdag och köparens kontaktuppgifter.", "Avgiften faktureras den som äger fastigheten. " + tbd("Regel för fördelning vid tillträde – bekräfta"), "Köparen får gärna läsa sidan <a href='#ny-har'>Ny i Väringen</a>."], "list check")}
+{ul(["Säljaren meddelar styrelsen tillträdesdag och köparens kontaktuppgifter.", "Avgiften faktureras den som äger fastigheten. Kontakta styrelsen om fördelningen vid tillträde." + tbd("Regel för fördelning av avgiften vid tillträde", ""), "Köparen får gärna läsa sidan <a href='#ny-har'>Ny i Väringen</a>."], "list check")}
 """)
 
 PAGES["historik"] = dict(
@@ -266,7 +290,7 @@ PAGES["historik"] = dict(
 <h2>Tidslinje</h2>
 <ol class="timeline">
  <li><b>1000-talet</b><span>Jarlabanke reser runstenar och bygger bro i Täby.</span></li>
- <li><b>{tbd("Årtal")}</b><span>Radhusen på Runslingan 1–11 byggs. {tbd("Byggherre/arkitekt")}</span></li>
+ <li><b>1971–72</b><span>Radhusen på Runslingan 1–11 byggs.</span></li>
  <li><b>1997</b><span>Nuvarande stadgar antas den 22 september.</span></li>
  <li><b>2011–2014</b><span>Föreningens första hemsida, varinge.wordpress.com.</span></li>
  <li><b>2026</b><span>Ny styrelse, laddstolpar och ny hemsida.</span></li>
@@ -277,20 +301,20 @@ PAGES["historik"] = dict(
 PAGES["forum"] = dict(
  lead="En plats där vi grannar kan diskutera, ställa frågor och tycka till – utanför årsstämman.",
  body=f"""
+{callout("Under uppbyggnad", "<p>Forumet är inte igång ännu. Styrelsen återkommer när det finns en lösning. Fram till dess är du välkommen att mejla oss på varingen@proton.me.</p>", "warn")}
 <div class="threads">
- <a><span class="chip" style="--c:#b4472c">Garage</span><b>Garageprojektet – tankar om utformning</b><small>Exempeltråd</small></a>
- <a><span class="chip" style="--c:#16181b">Laddning</span><b>Laddstolpar – hur ska debiteringen fungera?</b><small>Exempeltråd</small></a>
- <a><span class="chip" style="--c:#3f7a3c">Utemiljö</span><b>Lekparken – önskemål om ny utrustning</b><small>Exempeltråd</small></a>
- <a><span class="chip" style="--c:#1d7a78">Allmänt</span><b>Lånelådan – vem har en stege eller släpkärra?</b><small>Exempeltråd</small></a>
+ <a><span class="chip" style="--c:#b4472c">Garage</span><b>Garageprojektet – tankar om utformning</b><small>Exempel</small></a>
+ <a><span class="chip" style="--c:#16181b">Laddning</span><b>Laddstolpar – hur ska debiteringen fungera?</b><small>Exempel</small></a>
+ <a><span class="chip" style="--c:#3f7a3c">Utemiljö</span><b>Lekparken – önskemål om ny utrustning</b><small>Exempel</small></a>
+ <a><span class="chip" style="--c:#1d7a78">Allmänt</span><b>Lånelådan – vem har en stege eller släpkärra?</b><small>Exempel</small></a>
 </div>
-{callout("Förslag på teknisk lösning", "<p>Trådarna ovan är exempel. Ett forum kräver en tjänst bakom hemsidan. Styrelsen väljer lösning – se analysen.</p>")}
 <p class="note">Forumet är till för medlemmarna. Beslut fattas fortfarande av styrelsen och på årsstämman.</p>
 """)
 
 PAGES["kontakt"] = dict(
  lead="Frågor, synpunkter eller felanmälan? Hör av dig – vi svarar så snart vi kan.",
  body=f"""
-{facts([("E-post till styrelsen", '<a href="mailto:varingen@proton.me">varingen@proton.me</a>'),("Post", tbd("Postadress – bekräftas"))])}
+{facts([("E-post till styrelsen", '<a href="mailto:varingen@proton.me">varingen@proton.me</a>')])}
 <h2>Styrelsen 2026/27</h2>
 <div class="grid g3 people">
  {card("Emelie Singman, 1C","<p>Ordförande</p>")}
@@ -308,7 +332,8 @@ PAGES["kontakt"] = dict(
 """)
 
 NEWS = [
- ("November 2026","Laddstolparna är i drift","Nu kan du ladda elbilen hemma på gården. Information har skickats till alla medlemmar och kommer snart även här.","laddstolpar"),
+ ("November 2026","Laddstolparna är i drift","Nu kan du ladda elbilen hemma på gården. Här ser du hur du kommer igång.","laddstolpar"),
+ ("December 2026","Nya parkeringsplatser gäller","Kartan med varje hushålls plats har skickats ut. Gästparkeringarna är till för våra gäster.","parkering"),
  ("December 2026","Kvartalsfakturan skickas","Fakturan för nästa kvartal skickas ut i början av december.","ny-har"),
  ("Vinter","Skotta din egen plats","Entreprenören röjer området – din märkta plats skottar du själv.","parkering"),
  ]

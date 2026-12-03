@@ -7,7 +7,8 @@ BASE_CSS = r"""
 body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16.5px}
 a{color:inherit}img,svg{max-width:100%}
 .page[hidden]{display:none!important}
-.tbd{background:#fff1bf;color:#5a4500;padding:.05em .4em;border-radius:4px;font-size:.9em;border:1px dashed #d4ac34;font-weight:500}
+.tbd{color:var(--muted);font-style:italic}.docs a.soon{opacity:.6;cursor:default}.docs a.soon em{color:var(--muted);border-color:var(--line)}
+body.todo .tbd{font-style:normal;background:#fff1bf;color:#5a4500;padding:.05em .4em;border-radius:4px;font-size:.9em;border:1px dashed #d4ac34;font-weight:500}body.todo .tbd:after{content:" ⟨" attr(data-todo) "⟩"}
 h1,h2,h3{font-family:var(--font-head);line-height:1.15;margin:0;font-weight:var(--head-w,600)}
 .content h2{font-size:1.5rem;margin:2.6rem 0 1rem}
 .content p{margin:.6rem 0}
@@ -64,7 +65,7 @@ details{border-bottom:1px solid var(--line);padding:.85rem 0}summary{cursor:poin
 .threads b{flex:1;min-width:200px}.threads small{color:var(--muted)}
 .pdfbar{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0 .5rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.62rem 1.05rem;border-radius:var(--btn-r,99px);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid transparent;line-height:1.2}
-.btn-pdf{background:var(--c);color:var(--on-c,#fff)}.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-pdf{background:var(--c);color:var(--on-c,#fff)}.page .content .pdfbar{margin:1.4rem 0 .6rem!important;position:static!important}.page .content .btn-pdf{background:var(--c)!important;color:var(--on-c,#fff)!important}.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn:focus-visible,a:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .ico{flex:none}
 @media(max-width:640px){.facts>div{grid-template-columns:1fr;gap:.1rem}.bar{grid-template-columns:1fr 76px}.bar i{grid-column:1/3;grid-row:2}.table>div{flex-direction:column;gap:.1rem}.table span{text-align:left}.content h2{font-size:1.3rem}}
@@ -404,6 +405,6 @@ THEMES = [
 ]
 
 from theme_fjall import THEME as _FJALL
-THEMES[1].update(folder="forslag-2a-fjall", title="Förslag 2A · Fjäll")
+THEMES[1].update(folder="forslag-2a-fjall", title="Förslag 2A · Fjäll", root=True, page_title="Samfälligheten Väringen · Runslingan 1–11, Täby")
 THEMES[0].update(folder="forslag-1-runsten")
 THEMES[:] = [THEMES[1], _FJALL]

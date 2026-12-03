@@ -20,6 +20,7 @@ def logo(band="currentColor", mark="currentColor", bg="#fff", size=56, cls="logo
 
 ROUTER_JS = """<script>
 (function(){
+ try{if(/[?&]todo/.test(location.search))document.body.classList.add('todo')}catch(e){}
  var pages=[].slice.call(document.querySelectorAll('.page'));
  function show(){
   var h=(location.hash||'#hem').slice(1); if(!document.getElementById(h)) h='hem';
@@ -36,6 +37,12 @@ ROUTER_JS = """<script>
  [].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.addEventListener('click',function(){document.body.classList.toggle('menu-open')})});
 })();
 </script>"""
+
+def favicon():
+    import urllib.parse
+    svg = logo("#101317","#101317","#ffffff",64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    svg = svg.replace('viewBox="0 0 100 100"', 'viewBox="0 0 100 100" style="background:#fff;border-radius:22px"')
+    return "data:image/svg+xml," + urllib.parse.quote(svg)
 
 def build(theme):
     colors = dict((t[0], t[3]) for t in TOPICS)
@@ -54,11 +61,12 @@ def build(theme):
     home = theme["home"](colors, logo)
     pages = f'<section class="page" id="hem" style="--c:{theme["accent"]}" aria-label="Start">{home}</section>' + "".join(pages_html)
     html = theme["shell"](pages, colors, logo)
+    FAVICON = favicon()
     doc = f'''<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Samfälligheten Väringen – {theme['title']}</title>
+<title>{theme.get('page_title', 'Samfälligheten Väringen – ' + theme['title'])}</title>
 <meta name="description" content="Anläggningssamfälligheten Väringen, Runslingan 1–11 i Täby. Information till medlemmarna.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/svg+xml" href="{FAVICON}"><link rel="apple-touch-icon" href="{FAVICON}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{theme['fonts']}" rel="stylesheet">
 <style>{BASE_CSS}{theme['css']}</style></head>
 <body class="theme-{theme['slug']}">{html}{ROUTER_JS}</body></html>'''
@@ -69,10 +77,20 @@ from themes import BASE_CSS
 if __name__ == "__main__":
     out = os.path.join(ROOT, "site")
     for n, th in enumerate(THEMES, 1):
-        d = os.path.join(out, th["folder"])
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build(th))
-        print("byggd:", d)
+        html = build(th)
+        if th.get("root"):
+            html = html.replace('href="../pdf/', 'href="pdf/')
+            open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
+            d = os.path.join(out, th["folder"]); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><link rel="canonical" href="../"><a href="../">Till Väringens hemsida</a>')
+            print("byggd: startsida (", th["folder"], ")")
+        else:
+            d = os.path.join(out, th["folder"]); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+            print("byggd:", d)
+    from content import TODO
+    seen=[]; [seen.append(x) for x in TODO if x not in seen]
+    open(os.path.join(ROOT, "ATT-FYLLA-I.md"), "w", encoding="utf-8").write("# Uppgifter som saknas på hemsidan\n\nVisas för medlemmar som 'Information kommer'. Lägg till ?todo i adressen (t.ex. varingen.se/?todo) för att se dem gulmarkerade.\n\n" + "".join(f"- [ ] {x}\n" for x in seen))
     # logga som fristående fil
     os.makedirs(os.path.join(out, "assets"), exist_ok=True)
     open(os.path.join(out, "assets", "logo-varingen.svg"), "w", encoding="utf-8").write(
