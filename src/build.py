@@ -40,7 +40,7 @@ ROUTER_JS = """<script>
 
 def favicon():
     import urllib.parse
-    svg = logo("#101317","#101317","#ffffff",64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    svg = logo("#9a3324","#9a3324","#ffffff",64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
     svg = svg.replace('viewBox="0 0 100 100"', 'viewBox="0 0 100 100" style="background:#fff;border-radius:22px"')
     return "data:image/svg+xml," + urllib.parse.quote(svg)
 

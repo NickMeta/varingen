@@ -169,7 +169,7 @@ def t1_shell(pages, colors, logo):
 # 2. FJÄLL – modern, bento-rutnät, färgstarka kort
 # =====================================================================
 T2_CSS = r"""
-:root{--bg:#f1f2f4;--surface:#fff;--ink:#101317;--muted:#5b636e;--line:#e3e6ea;--radius:18px;--accent:#101317;--font-head:'Plus Jakarta Sans',system-ui,sans-serif;--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--head-w:700}
+:root{--bg:#f1f2f4;--surface:#fff;--ink:#101317;--muted:#5b636e;--line:#e3e6ea;--radius:18px;--accent:#9a3324;--font-head:'Plus Jakarta Sans',system-ui,sans-serif;--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--head-w:700}
 h1,h2,h3{letter-spacing:-.025em}
 .bar-top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar-top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem}
@@ -181,9 +181,9 @@ h1,h2,h3{letter-spacing:-.025em}
 .pills a:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .pills a:hover{background:var(--bg);color:var(--ink)}.pills a.active{background:var(--c);color:var(--on-c,#fff)}.pills a.active:before{background:currentColor}
 main{max-width:1240px;margin:0 auto;padding:1.4rem 1.25rem 5rem}
-.hero2{background:#101317;color:#fff;border-radius:28px;padding:clamp(1.8rem,5vw,3.6rem);display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:end;position:relative;overflow:hidden}
+.hero2{background:#9a3324;color:#fff;border-radius:28px;padding:clamp(1.8rem,5vw,3.6rem);display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:end;position:relative;overflow:hidden}
 .hero2 h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.02;font-weight:800}
-.hero2 p{color:#b9c0c9;font-size:1.1rem;max-width:46ch}
+.hero2 p{color:rgba(255,255,255,.86);font-size:1.1rem;max-width:46ch}
 .hero2 .bg{position:absolute;right:-60px;top:-60px;opacity:.09}
 .hero2 .q{display:flex;flex-direction:column;gap:.5rem;position:relative}
 .hero2 .q a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.8rem 1rem;text-decoration:none;display:flex;justify-content:space-between;font-weight:600}
@@ -219,6 +219,8 @@ main{max-width:1240px;margin:0 auto;padding:1.4rem 1.25rem 5rem}
 footer{max-width:1240px;margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}footer .privacy{flex-basis:100%;border-top:1px solid var(--line);padding-top:.8rem}footer .privacy summary{font-weight:600;color:var(--ink)}footer .privacy p{max-width:75ch;margin:.5rem 0}
 @media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}.hero2,.row2{grid-template-columns:1fr}}
 @media(max-width:560px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.tile.big{grid-column:span 2;grid-row:span 1}.tile.big h3{font-size:1.5rem}.tile p{display:none}.tile.big p{display:block}.brand small{display:none}}
+
+.hero2 .q a{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}.hero2 .q a:hover{background:rgba(255,255,255,.2)!important}.pills a[href="#hem"].active{background:#9a3324}
 """
 
 def t2_head(pid, name, lead, i, c):
@@ -229,14 +231,14 @@ def t2_home(colors, logo):
     tiles = "".join(f'<a class="tile {sizes.get(pid,"")}" href="#{pid}" style="--c:{colors[pid]}">{icon(pid,30)}<div><h3>{name}</h3><p>{d}</p></div><span class="go">↗</span></a>' for pid,name,s,c,d in TOPICS if pid!="kontakt")
     news = news_items(colors, lambda w,t,x,p,c: f'<a href="#{p}" style="--c:{c}"><span class="ic">{icon(p,20)}</span><div><small>{w}</small><b>{t}</b><p>{x}</p></div></a>')
     cal = "".join(f'<div><span class="d"><b>{a}</b><i>{b}</i></span><span>{t}<br><em>{n or "&nbsp;"}</em></span></div>' for a,b,t,n in DATES)
-    return f'''<div class="hero2"><div class="bg">{logo("#fff","#fff","#101317",420)}</div><div style="position:relative"><span class="chip" style="--c:#2a3038">Runslingan 1–11 · Täby</span>
+    return f'''<div class="hero2"><div class="bg">{logo("#fff","#fff","#9a3324",420)}</div><div style="position:relative"><span class="chip" style="--c:rgba(255,255,255,.18)">Runslingan 1–11 · Täby</span>
 <h1 style="margin:.9rem 0 .8rem">Allt om Väringen.<br>På ett ställe.</h1><p>Information för oss 28 hushåll – sopor, parkering, laddning, städdagar och föreningens dokument.</p></div>
 <div class="q"><a href="#ny-har">Ny i området? <span>→</span></a><a href="#dokument">Stadgar & protokoll <span>→</span></a><a href="#kontakt">Kontakta styrelsen <span>→</span></a><a href="mailto:varingen@proton.me" style="font-weight:500;color:#b9c0c9">varingen@proton.me <span>✉</span></a></div></div>
 <div class="bento">{tiles}</div>
 <div class="row2"><div class="panel"><h2>Aktuellt</h2><div class="newsl">{news}</div></div><div class="panel"><h2>Kalender</h2><div class="cal2">{cal}</div></div></div>'''
 
 def t2_shell(pages, colors, logo):
-    return f'''<header class="bar-top"><div class="in"><a class="brand" href="#hem">{logo("#101317","#101317","#fff",54)}<span>Väringen<small>Anläggningssamfälligheten</small></span></a>
+    return f'''<header class="bar-top"><div class="in"><a class="brand" href="#hem">{logo("#9a3324","#9a3324","#fff",54)}<span>Väringen<small>Anläggningssamfälligheten</small></span></a>
 <nav class="pills" aria-label="Huvudmeny">{nav_links(colors=colors, short=True)}</nav></div></header>
 <main>{pages}</main>
 <footer><span>© Anläggningssamfälligheten Väringen · Runslingan 1–11, Täby</span><span>Styrelsen: <a href="mailto:varingen@proton.me">varingen@proton.me</a> · <a href="#kontakt">Kontakt</a> · <a href="https://varinge.wordpress.com/">Gamla hemsidan</a></span><details class="privacy"><summary>Integritet och personuppgifter</summary><p>Anläggningssamfälligheten Väringen (org.nr 717900-0299) är personuppgiftsansvarig för uppgifterna på den här sidan. Vi visar bara det som behövs för föreningens arbete: styrelsens namn, roller och husnummer, och grändvärdarna med husnummer.</p><p>Mejl till varingen@proton.me används bara för föreningens ärenden och raderas när ärendet är avslutat och inte längre behöver sparas. Sidan använder inga kakor, ingen statistik och inga formulär. Typsnitten ligger på vår egen sida. Hemsidan ligger hos GitHub, som av säkerhetsskäl loggar besökares IP-adresser.</p><p>Vill du veta vilka uppgifter vi har om dig, eller få något ändrat eller borttaget? Kontakta styrelsen på varingen@proton.me.</p></details></footer>'''
@@ -395,7 +397,7 @@ def t4_shell(pages, colors, logo):
 THEMES = [
  dict(slug="runsten", title="Förslag 1 · Runsten", accent="#8e3b2e", css=T1_CSS, page_head=t1_head, home=t1_home, shell=t1_shell,
       fonts="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap"),
- dict(slug="fjall", title="Förslag 2 · Fjäll", accent="#101317", css=T2_CSS, page_head=t2_head, home=t2_home, shell=t2_shell,
+ dict(slug="fjall", title="Förslag 2 · Fjäll", accent="#9a3324", css=T2_CSS, page_head=t2_head, home=t2_home, shell=t2_shell,
       fonts="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"),
  dict(slug="nattvaring", title="Förslag 3 · Nattväring", accent="#c9a45c", css=T3_CSS, page_head=t3_head, home=t3_home, shell=t3_shell,
       colors=T3_COLORS, on_c=T3_ON,
