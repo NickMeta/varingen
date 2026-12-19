@@ -62,12 +62,12 @@ def build(theme):
     pages = f'<section class="page" id="hem" style="--c:{theme["accent"]}" aria-label="Start">{home}</section>' + "".join(pages_html)
     html = theme["shell"](pages, colors, logo)
     FAVICON = favicon()
+    LOCAL_FONTS = ''.join("@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-display:swap;font-weight:%d;src:url(../assets/fonts/pjs-%d.woff2) format('woff2')}" % (w, w) for w in (400,500,600,700,800))
     doc = f'''<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{theme.get('page_title', 'Samfälligheten Väringen – ' + theme['title'])}</title>
 <meta name="description" content="Anläggningssamfälligheten Väringen, Runslingan 1–11 i Täby. Information till medlemmarna.">
-<link rel="icon" type="image/svg+xml" href="{FAVICON}"><link rel="apple-touch-icon" href="{FAVICON}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{theme['fonts']}" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}"><link rel="apple-touch-icon" href="{FAVICON}"><style>{LOCAL_FONTS}</style>
 <style>{BASE_CSS}{theme['css']}</style></head>
 <body class="theme-{theme['slug']}">{html}{ROUTER_JS}</body></html>'''
     return doc
@@ -80,6 +80,7 @@ if __name__ == "__main__":
         html = build(th)
         if th.get("root"):
             html = html.replace('href="../pdf/', 'href="pdf/')
+            html = html.replace('url(../assets/fonts/', 'url(assets/fonts/')
             open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
             d = os.path.join(out, th["folder"]); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><link rel="canonical" href="../"><a href="../">Till Väringens hemsida</a>')

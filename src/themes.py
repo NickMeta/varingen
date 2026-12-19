@@ -173,7 +173,7 @@ T2_CSS = r"""
 h1,h2,h3{letter-spacing:-.025em}
 .bar-top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar-top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem}
-.brand svg{flex:none}.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand svg{flex:none}.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:800;font-size:1.55rem;letter-spacing:-.025em;line-height:1.05}.brand small{font-size:.5em!important}
 .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:0}
 .pills{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.3rem;margin-left:auto;padding:.2rem}
 @media(max-width:980px){.pills{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-right:2.4rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 3rem),transparent)}.bar-top .in{position:relative;flex-wrap:wrap;row-gap:.3rem}.pills{order:3;width:100%;margin-left:0}.bar-top .in:after{content:"›";position:absolute;right:.9rem;bottom:.45rem;font-size:1.6rem;font-weight:700;color:var(--muted);pointer-events:none}}
@@ -216,7 +216,7 @@ main{max-width:1240px;margin:0 auto;padding:1.4rem 1.25rem 5rem}
 .page:not(#hem) .btn-pdf{background:#fff;color:#101317}.page:not(#hem) .btn-ghost{border-color:rgba(255,255,255,.4);color:var(--on-c,#fff)}
 .page:not(#hem) .content{background:var(--surface);border-radius:24px;padding:clamp(1.3rem,4vw,2.6rem);margin-top:1.2rem;border:1px solid var(--line)}
 .content>h2:first-child,.content>*:first-child{margin-top:0}
-footer{max-width:1240px;margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer{max-width:1240px;margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}footer .privacy{flex-basis:100%;border-top:1px solid var(--line);padding-top:.8rem}footer .privacy summary{font-weight:600;color:var(--ink)}footer .privacy p{max-width:75ch;margin:.5rem 0}
 @media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}.hero2,.row2{grid-template-columns:1fr}}
 @media(max-width:560px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.tile.big{grid-column:span 2;grid-row:span 1}.tile.big h3{font-size:1.5rem}.tile p{display:none}.tile.big p{display:block}.brand small{display:none}}
 """
@@ -236,10 +236,10 @@ def t2_home(colors, logo):
 <div class="row2"><div class="panel"><h2>Aktuellt</h2><div class="newsl">{news}</div></div><div class="panel"><h2>Kalender</h2><div class="cal2">{cal}</div></div></div>'''
 
 def t2_shell(pages, colors, logo):
-    return f'''<header class="bar-top"><div class="in"><a class="brand" href="#hem">{logo("#101317","#101317","#fff",40)}<span>Väringen<small>Anläggningssamfälligheten</small></span></a>
+    return f'''<header class="bar-top"><div class="in"><a class="brand" href="#hem">{logo("#101317","#101317","#fff",54)}<span>Väringen<small>Anläggningssamfälligheten</small></span></a>
 <nav class="pills" aria-label="Huvudmeny">{nav_links(colors=colors, short=True)}</nav></div></header>
 <main>{pages}</main>
-<footer><span>© Anläggningssamfälligheten Väringen · Runslingan 1–11, Täby</span><span>Styrelsen: <a href="mailto:varingen@proton.me">varingen@proton.me</a> · <a href="#kontakt">Kontakt</a> · <a href="https://varinge.wordpress.com/">Gamla hemsidan</a></span></footer>'''
+<footer><span>© Anläggningssamfälligheten Väringen · Runslingan 1–11, Täby</span><span>Styrelsen: <a href="mailto:varingen@proton.me">varingen@proton.me</a> · <a href="#kontakt">Kontakt</a> · <a href="https://varinge.wordpress.com/">Gamla hemsidan</a></span><details class="privacy"><summary>Integritet och personuppgifter</summary><p>Anläggningssamfälligheten Väringen (org.nr 717900-0299) är personuppgiftsansvarig för uppgifterna på den här sidan. Vi visar bara det som behövs för föreningens arbete: styrelsens namn, roller och husnummer, och grändvärdarna med husnummer.</p><p>Mejl till varingen@proton.me används bara för föreningens ärenden och raderas när ärendet är avslutat och inte längre behöver sparas. Sidan använder inga kakor, ingen statistik och inga formulär. Typsnitten ligger på vår egen sida. Hemsidan ligger hos GitHub, som av säkerhetsskäl loggar besökares IP-adresser.</p><p>Vill du veta vilka uppgifter vi har om dig, eller få något ändrat eller borttaget? Kontakta styrelsen på varingen@proton.me.</p></details></footer>'''
 
 # =====================================================================
 # 3. NATTVÄRING – mörk, mässing, sidomeny
