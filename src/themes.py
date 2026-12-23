@@ -59,6 +59,7 @@ details{border-bottom:1px solid var(--line);padding:.85rem 0}summary{cursor:poin
 .timeline li:before{content:"";position:absolute;left:-8px;top:.7rem;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
 .timeline b{display:block;font-family:var(--font-head);font-size:1.1rem}.timeline span{color:var(--muted)}
 .prose{max-width:68ch}
+.neighbour{--c:#5b636e;border:1px dashed #c9ced4;border-radius:var(--radius);padding:1.2rem 1.4rem;background:#fafafa}.neighbour .callout{margin-top:0}
 .photo{margin:1rem 0;border-radius:var(--radius);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 11%,var(--surface)) 0 14px,color-mix(in srgb,var(--c) 5%,var(--surface)) 14px 28px);display:grid;place-items:center;border:1px dashed color-mix(in srgb,var(--c) 40%,transparent);color:var(--muted);font-size:.88rem;min-height:140px}
 .photo span{display:flex;gap:.5rem;align-items:center;background:var(--surface);padding:.45rem .9rem;border-radius:99px}
 .threads a{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius);margin:.5rem 0;background:var(--surface);flex-wrap:wrap;text-decoration:none}

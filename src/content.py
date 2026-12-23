@@ -147,17 +147,19 @@ PAGES["projekt"] = dict(
 <div class="projects">
  <div><span class="chip soft">Klart</span><b>Laddstolpar</b><p>I drift. Information har skickats till alla medlemmar.</p></div>
  <div><span class="chip">Pågår</span><b>Träd och häckar</b><p>Dialog med arborist om skadade träd.</p></div>
- <div><span class="chip">Pågår</span><b>Vattenmätare</b><p>En arbetsgrupp tar in offerter. Läs mer nedan.</p></div>
- <div><span class="chip soft">Utreds</span><b>Parkeringsskyltning</b><p>Alternativ och kostnader tas fram.</p></div>
+  <div><span class="chip soft">Utreds</span><b>Parkeringsskyltning</b><p>Alternativ och kostnader tas fram.</p></div>
 </div>
-<h2>Vattenmätare: vi tar in en gemensam offert</h2>
-<p>Täby kommun byter alla vattenmätare till nya som läses av på distans. Runslingan ingår i den första etappen, som enligt kommunen startar tidigast i mars 2027.</p>
-<p>Innan kommunens installatör kommer måste platsen där mätaren sitter vara godkänd. Hos oss sitter i regel gamla ventiler och en äldre upphängning som inte uppfyller kommunens krav. Är platsen inte godkänd kan det bli en extra avgift, och felet måste ändå åtgärdas.</p>
-{ul(["<b>Vad behöver göras?</b> De två avstängningsventilerna vid mätaren byts, och mätaren får en ny, fast upphängning.","<b>Vad gör arbetsgruppen?</b> Några grannar tar in offerter från flera rörfirmor. Om många hushåll beställer samtidigt blir priset lägre för alla.","<b>Vem betalar?</b> Varje hushåll. Mätarplatsen är ditt eget ansvar, så det här är inte en föreningsuppgift och går inte via föreningens ekonomi. Arbetsgruppen hjälper bara till att samordna.","<b>Måste jag vara med?</b> Nej, det är frivilligt. Du kan också anlita en egen firma."], "list check")}
-{callout("Vill du vara med?", "<p>När offerterna är klara får alla hushåll information om pris och hur man anmäler sig. Frågor kan du mejla till styrelsen på varingen@proton.me, så skickar vi dem vidare till arbetsgruppen.</p><p>Vill du kontrollera din egen mätarplats? Täby kommun har en checklista på taby.se. Sök på <i>vattenmätare</i>.</p>")}
 <h2>Kallförrådet</h2>
 <p>Alla hushåll har en egen nyckel till kallförrådet. Där finns föreningens gemensamma redskap: gräsklippare, kompostkvarn, stegar, snöslädar, skottkärra, röjsåg med skyddsutrustning, krattor med mera.</p>
 {ul(["Glödlampor finns i förrådet om en lampa behöver bytas i gränden.","Bensin till gräsklipparen ska finnas i förrådet. Meddela styrelsen om den är slut.","Ställ tillbaka redskapen efter användning så att nästa granne hittar dem."], "list check")}
+<h2>Grannarnas initiativ: vattenmätare</h2>
+<div class="neighbour">
+{callout("Det här är inte föreningens ärende", "<p>Mätarplatsen i ditt hus är ditt eget ansvar. Några grannar har på eget initiativ tagit in offerter, så att den som vill kan få ett lägre pris. Det är helt frivilligt att vara med, och det går inte via föreningens ekonomi. Styrelsen hjälper bara till att sprida informationen.</p>")}
+<p>Täby kommun byter alla vattenmätare till nya som läses av på distans. Själva mätaren byts utan kostnad. Runslingan ingår i den första etappen, som enligt kommunen startar tidigast i mars 2027.</p>
+<p>Innan bytet måste mätarplatsen vara godkänd, alltså avstängningsventilerna före och efter mätaren och upphängningen den sitter i. Den delen ingår inte i kommunens byte. Hos oss sitter i regel gamla ventiler som inte uppfyller kraven. Är platsen inte godkänd kan det bli en extra avgift, och felet måste ändå åtgärdas.</p>
+{ul(["Offerterna gäller arbetet med ventiler och upphängning, inte själva mätaren.","Varje hushåll bestämmer, beställer och betalar själv.","Du kan lika gärna anlita en egen firma.","När offerterna är klara får alla hushåll information om pris och hur man anmäler sig."], "list check")}
+<p class="note">Uppgifterna bygger på kontakt med Täby kommun och flera rörfirmor. De kan ändras eller visa sig inte stämma helt. Kontrollera alltid vad som gäller för ditt hus på taby.se (sök på <i>vattenmätare</i>). Frågor kan du mejla till varingen@proton.me, så skickar vi dem vidare till grannarna som samordnar.</p>
+</div>
 """)
 
 PAGES["stadning"] = dict(
@@ -336,7 +338,7 @@ PAGES["kontakt"] = dict(
 
 NEWS = [
  ("November 2026","Laddstolparna är i drift","Nu kan du ladda elbilen hemma på gården. Här ser du hur du kommer igång.","laddstolpar"),
- ("December 2026","Vattenmätare: gemensam offert","En arbetsgrupp tar in offerter så att den som vill kan förbereda sin mätarplats billigare. Det är frivilligt.","projekt"),
+ ("December 2026","Vattenmätare: grannar tar in offerter","Frivilligt för den som vill förbereda sin mätarplats billigare. Inte en föreningsfråga.","projekt"),
  ("December 2026","Nya parkeringsplatser gäller","Kartan med varje hushålls plats har skickats ut. Gästparkeringarna är till för våra gäster.","parkering"),
   ("Vinter","Skotta din egen plats","Entreprenören röjer området – din märkta plats skottar du själv.","parkering"),
  ]
