@@ -174,7 +174,7 @@ T2_CSS = r"""
 h1,h2,h3{letter-spacing:-.025em}
 .bar-top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar-top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem}
-.brand svg{flex:none}.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:800;font-size:1.55rem;letter-spacing:-.025em;line-height:1.05}.brand small{font-size:.5em!important}
+.brand svg{flex:none}.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:800;font-size:1.75rem;letter-spacing:-.025em;line-height:1.05}.brand small{font-size:.5em!important}
 .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:0}
 .pills{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.3rem;margin-left:auto;padding:.2rem}
 @media(max-width:980px){.pills{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-right:2.4rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 3rem),transparent)}.bar-top .in{position:relative;flex-wrap:wrap;row-gap:.3rem}.pills{order:3;width:100%;margin-left:0}.bar-top .in:after{content:"›";position:absolute;right:.9rem;bottom:.45rem;font-size:1.6rem;font-weight:700;color:var(--muted);pointer-events:none}}
@@ -235,7 +235,7 @@ footer{max-width:1240px;margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--mute
 .results b{font-size:.92rem}.results span{font-size:.8rem;color:var(--muted);line-height:1.35}
 .results mark{background:#fff1bf;color:inherit;padding:0 .1em;border-radius:3px}
 .results .none{padding:.8rem .9rem;font-size:.88rem;color:var(--muted)}
-.bar-top .in2{max-width:1240px;margin:0 auto;padding:0 1.25rem .7rem}.bar-top .search{max-width:520px}
+.bar-top .in2{max-width:1240px;margin:0 auto;padding:0 1.25rem .7rem;display:flex;justify-content:flex-end}.bar-top .in2 .search{width:100%;max-width:440px}
 """
 
 def t2_head(pid, name, lead, i, c):
@@ -254,8 +254,8 @@ def t2_home(colors, logo):
 
 def t2_shell(pages, colors, logo):
     import theme_fjall as _fj
-    return f'''<header class="bar-top"><div class="in"><a class="brand" href="#hem">{logo("#9a3324","#9a3324","#fff",54)}<span>Väringen<small>Anläggningssamfälligheten</small></span></a>
-<nav class="pills" aria-label="Huvudmeny">{nav_links(colors=colors, short=True)}</nav></div><div class="in2">{_fj.searchbox("q-top","Sök på sidan, t.ex. grändvärd eller gräsklippning")}</div></header>
+    return f'''<header class="bar-top"><div class="in"><a class="brand" href="#hem">{logo("#9a3324","#9a3324","#fff",68)}<span>Väringen<small>Anläggningssamfälligheten</small></span></a>
+<nav class="pills" aria-label="Huvudmeny">{nav_links(colors=colors, short=True)}</nav></div><div class="in2">{_fj.searchbox("q-top","Sök, t.ex. grändvärd eller städdag")}</div></header>
 <main>{pages}</main>
 <footer><span>© Anläggningssamfälligheten Väringen · Runslingan 1–11, Täby</span><span>Styrelsen: <a href="mailto:varingen@proton.me">varingen@proton.me</a> · <a href="#kontakt">Kontakt</a> · <a href="https://varinge.wordpress.com/">Gamla hemsidan</a></span><details class="privacy"><summary>Integritet och personuppgifter</summary><p>Anläggningssamfälligheten Väringen (org.nr 717900-0299) är personuppgiftsansvarig för uppgifterna på den här sidan. Vi visar bara det som behövs för föreningens arbete: styrelsens namn, roller och husnummer, och grändvärdarna med husnummer.</p><p>Mejl till varingen@proton.me används bara för föreningens ärenden och raderas när ärendet är avslutat och inte längre behöver sparas. Sidan använder inga kakor, ingen statistik och inga formulär. Typsnitten ligger på vår egen sida. Hemsidan ligger hos GitHub, som av säkerhetsskäl loggar besökares IP-adresser.</p><p>Vill du veta vilka uppgifter vi har om dig, eller få något ändrat eller borttaget? Kontakta styrelsen på varingen@proton.me.</p></details></footer><script>(function(){{ var IDX={_fj.search_index()};{_fj.SEARCH_CORE} }})();</script>'''
 
