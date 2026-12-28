@@ -299,7 +299,7 @@ PAGES["historik"] = dict(
 <h2>Tidslinje</h2>
 <ol class="timeline">
  <li><b>1000-talet</b><span>Jarlabanke reser runstenar och bygger bro i Täby.</span></li>
- <li><b>1971–72</b><span>Radhusen på Runslingan 1–11 byggs.</span></li>
+ <li><b>1972–73</b><span>Radhusen på Runslingan 1–11 byggs. I fastighetsregistret har husen byggår 1972.</span></li>
  <li><b>1997</b><span>Nuvarande stadgar antas den 22 september.</span></li>
  <li><b>2011–2014</b><span>Föreningens första hemsida, varinge.wordpress.com.</span></li>
  <li><b>2026</b><span>Ny styrelse, laddstolpar och ny hemsida.</span></li>
