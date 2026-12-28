@@ -179,7 +179,10 @@ PAGES["stadning"] = dict(
  {card("Runslingan 5 och 7","<p>Familjerna i 5C och 7D</p>")}
  {card("Runslingan 9 och 11","<p>Familjerna i 9D och 11B</p>")}
 </div>
-<p>Grändvärdarna håller koll på gränden och kärlen och fördelar snöskottning av omärkta platser. På vintern ser de också till att det är skottat runt soptunnorna när det behövs, så att alla kommer fram och sopbilen kan tömma. Uppdraget roterar och fastställs på årsstämman.</p>
+<p>Uppdraget går runt mellan hushållen och fastställs på årsstämman. Grändvärdarna hjälper till med det här:</p>
+{ul(["Håller ett öga på belysningen i gränden och tar reda på hur lamporna byts.","Tittar till sopkärlen och plockar upp om något har hamnat utanför.","Skottar runt kärlen på vintern när det behövs, så att alla kommer fram och sopbilen kan tömma.","Fördelar snöskottningen av omärkta parkeringsplatser.","Säger till styrelsen när något behöver kontrolleras eller åtgärdas, till exempel om kärlen är överfulla eller behöver tvättas."], "list check")}
+<p>Grändvärdarna behöver inte sortera om andras sopor. Det ansvaret har varje hushåll själv.</p>
+<div class="pdfbar"><a class="btn btn-pdf" href="../pdf/grandvard.pdf">{icon("dokument",18)}<span>Ladda ned bladet om grändvärdar (PDF)</span></a></div>
 <h2>Gräsklippning och snöröjning</h2>
 <p>Gräsytorna klipper vi själva enligt ett rullande schema – se <a href="#grasklippning">Gräsklippning</a>. Snöröjningen görs av entreprenör; du skottar din egen märkta plats.</p>
 """)
@@ -221,6 +224,7 @@ PAGES["dokument"] = dict(
  <a href="../pdf/sopsortering.pdf"><b>Sopsortering vid kärlen</b><span>Informationsblad, A4</span><em>PDF</em></a>
  <a href="../pdf/valkommen-till-varingen.pdf"><b>Faktablad för nyinflyttade</b><span>Det viktigaste om föreningen på två sidor</span><em>PDF</em></a>
  <a href="../pdf/valt-infoblad-laddare.pdf"><b>Laddstolpar, infoblad från Vålt</b><span>Kom igång, abonnemang och support</span><em>PDF</em></a>
+ <a href="../pdf/grandvard.pdf"><b>Att vara grändvärd</b><span>Vad uppdraget innebär, en sida A4</span><em>PDF</em></a>
  <h3>Årsstämma</h3>
  <a class="soon"><b>Protokoll årsstämma 2026</b><span>Publiceras när det är justerat{tbd("PDF saknas: protokoll årsstämma 2026", "")}</span><em>Kommer</em></a>
  <h3>Arkiv</h3>
@@ -253,7 +257,7 @@ PAGES["ny-har"] = dict(
  <li><b>Avgiften betalas kvartalsvis.</b> 10 000 kr per år inklusive moms (2026/27) – alltså 2 500 kr per kvartal.</li>
  <li><b>Läs om sopor och parkering.</b> Två saker som påverkar alla grannar varje dag.</li>
  <li><b>Kom på städdagarna.</b> Vår och höst ses vi på gården, hjälps åt en stund och grillar tillsammans. Det är det bästa sättet att lära känna grannarna.</li>
- <li><b>Grändvärd i tur och ordning.</b> Uppdraget roterar mellan hushållen.</li>
+ <li><b>Grändvärd i tur och ordning.</b> Uppdraget roterar mellan hushållen. Läs mer om <a href="#stadning">vad grändvärdarna gör</a>.</li>
 </ol>
 <h2>Vad avgiften går till – i grova drag</h2>
 {fee_chart()}
