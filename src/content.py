@@ -37,7 +37,7 @@ TOPICS = [
  ("parkering","Parkering","Parkering","#1f5fa8","Regler och snöröjning"),
  ("laddstolpar","Laddstolpar","Laddning","#16181b","Laddning av elbil"),
  ("projekt","Projekt","Projekt","#b4472c","Garage och pågående projekt"),
- ("stadning","Städdagar & skötsel","Städdagar","#3f7a3c","Vi ses på gården vår och höst"),
+ ("stadning","Städdagar & skötsel","Städdagar","#3f7a3c","Städdagar och grändvärdar"),
  ("grasklippning","Gräsklippning","Gräsklippning","#6f9a1f","Schema och brandgator"),
  ("tv-bredband","TV & bredband","TV & nät","#5b4a9b","Telia-TV och bredband"),
  ("dokument","Stadgar & protokoll","Dokument","#7a6a48","Stadgar och protokoll"),

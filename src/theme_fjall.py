@@ -25,6 +25,57 @@ KEYWORDS = {
  "maklare":"mäklare försäljning sälja köpa ägarbyte organisationsnummer underhållsfond",
 }
 
+SEARCH_CORE = r""" /* sök */
+ function norm(s){return (s||'').toLowerCase()}
+ function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+ function find(q){
+  var words=norm(q).split(/[^a-zåäöé0-9-]+/).filter(function(w){return w.length>1});
+  if(!words.length) return [];
+  var res=[];
+  IDX.forEach(function(p){
+   var T=norm(p.t),K=norm(p.k),X=norm(p.x),score=0,hit=null;
+   words.forEach(function(w){
+    for(var L=w.length;L>=Math.min(4,w.length);L--){
+     var s=w.slice(0,L),q=L/w.length;
+     if(T.indexOf(s)>-1){score+=10*q;hit=hit||s;break}
+     if(K.indexOf(s)>-1){score+=6*q;hit=hit||s;break}
+     if(X.indexOf(s)>-1){score+=2*q;hit=hit||s;break}
+    }
+   });
+   if(score>0) res.push({p:p,score:score,hit:hit});
+  });
+  res.sort(function(a,b){return b.score-a.score});
+  return res.slice(0,6);
+ }
+ function snippet(p,hit){
+  var X=p.x,i=norm(X).indexOf(hit);
+  if(i<0) return esc(X.slice(0,90))+'…';
+  var a=Math.max(0,i-40),s=X.slice(a,i+70);
+  var j=norm(s).indexOf(hit);
+  return (a>0?'…':'')+esc(s.slice(0,j))+'<mark>'+esc(s.slice(j,j+hit.length))+'</mark>'+esc(s.slice(j+hit.length))+'…';
+ }
+ [].forEach.call(document.querySelectorAll('.search'),function(box){
+  var inp=box.querySelector('input'),out=box.querySelector('.results'),sel=0,cur=[];
+  function render(){
+   var q=inp.value.trim(); if(!q){out.classList.remove('open');return}
+   cur=find(q); sel=0;
+   out.innerHTML=cur.length?cur.map(function(r,i){return '<a href="#'+r.p.id+'" style="--c:'+r.p.c+'" class="'+(i===0?'sel':'')+'"><i></i><b>'+esc(r.p.t)+'</b><span>'+snippet(r.p,r.hit)+'</span></a>'}).join('')
+     :'<div class="none">Inga träffar på ”'+esc(q)+'”. Prova ett annat ord, eller mejla styrelsen på varingen@proton.me.</div>';
+   out.classList.add('open');
+  }
+  inp.addEventListener('input',render);
+  inp.addEventListener('focus',render);
+  inp.addEventListener('keydown',function(e){
+   var as=out.querySelectorAll('a');
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;[].forEach.call(as,function(a,i){a.classList.toggle('sel',i===sel)})}
+   else if(e.key==='Enter'){e.preventDefault();if(cur[sel]){location.hash=cur[sel].p.id;close()}}
+   else if(e.key==='Escape'){close()}
+  });
+  out.addEventListener('click',function(){close()});
+  function close(){out.classList.remove('open');inp.value='';inp.blur()}
+  document.addEventListener('click',function(e){if(!box.contains(e.target))out.classList.remove('open')});
+ });"""
+
 def search_index():
     idx = []
     for pid, name, short, c, d in TOPICS:
@@ -156,58 +207,9 @@ def shell(pages, colors, logo):
  function sync(){var h=(location.hash||'#hem').slice(1);setGroup(P2G[h]||'vardag');}
  [].forEach.call(document.querySelectorAll('.gtab'),function(b){b.addEventListener('click',function(){setGroup(b.dataset.g)})});
  window.addEventListener('hashchange',sync);sync();
- /* sök */
- function norm(s){return (s||'').toLowerCase()}
- function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
- function find(q){
-  var words=norm(q).split(/[^a-zåäöé0-9-]+/).filter(function(w){return w.length>1});
-  if(!words.length) return [];
-  var res=[];
-  IDX.forEach(function(p){
-   var T=norm(p.t),K=norm(p.k),X=norm(p.x),score=0,hit=null;
-   words.forEach(function(w){
-    for(var L=w.length;L>=Math.min(4,w.length);L--){
-     var s=w.slice(0,L),q=L/w.length;
-     if(T.indexOf(s)>-1){score+=10*q;hit=hit||s;break}
-     if(K.indexOf(s)>-1){score+=6*q;hit=hit||s;break}
-     if(X.indexOf(s)>-1){score+=2*q;hit=hit||s;break}
-    }
-   });
-   if(score>0) res.push({p:p,score:score,hit:hit});
-  });
-  res.sort(function(a,b){return b.score-a.score});
-  return res.slice(0,6);
- }
- function snippet(p,hit){
-  var X=p.x,i=norm(X).indexOf(hit);
-  if(i<0) return esc(X.slice(0,90))+'…';
-  var a=Math.max(0,i-40),s=X.slice(a,i+70);
-  var j=norm(s).indexOf(hit);
-  return (a>0?'…':'')+esc(s.slice(0,j))+'<mark>'+esc(s.slice(j,j+hit.length))+'</mark>'+esc(s.slice(j+hit.length))+'…';
- }
- [].forEach.call(document.querySelectorAll('.search'),function(box){
-  var inp=box.querySelector('input'),out=box.querySelector('.results'),sel=0,cur=[];
-  function render(){
-   var q=inp.value.trim(); if(!q){out.classList.remove('open');return}
-   cur=find(q); sel=0;
-   out.innerHTML=cur.length?cur.map(function(r,i){return '<a href="#'+r.p.id+'" style="--c:'+r.p.c+'" class="'+(i===0?'sel':'')+'"><i></i><b>'+esc(r.p.t)+'</b><span>'+snippet(r.p,r.hit)+'</span></a>'}).join('')
-     :'<div class="none">Inga träffar på ”'+esc(q)+'”. Prova ett annat ord, eller mejla styrelsen på varingen@proton.me.</div>';
-   out.classList.add('open');
-  }
-  inp.addEventListener('input',render);
-  inp.addEventListener('focus',render);
-  inp.addEventListener('keydown',function(e){
-   var as=out.querySelectorAll('a');
-   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%%as.length;[].forEach.call(as,function(a,i){a.classList.toggle('sel',i===sel)})}
-   else if(e.key==='Enter'){e.preventDefault();if(cur[sel]){location.hash=cur[sel].p.id;close()}}
-   else if(e.key==='Escape'){close()}
-  });
-  out.addEventListener('click',function(){close()});
-  function close(){out.classList.remove('open');inp.value='';inp.blur()}
-  document.addEventListener('click',function(e){if(!box.contains(e.target))out.classList.remove('open')});
- });
+ %s
 })();
-</script>""" % (pg2grp, search_index())
+</script>""" % (pg2grp, search_index(), SEARCH_CORE)
     return f'''<header class="hdr"><div class="in"><a class="brand" href="#hem">{logo("#ffffff","#ffffff","#101317",42)}<span>Väringen<small>Anläggningssamfälligheten</small></span></a>
 <nav class="gtabs" aria-label="Huvudmeny">{gt}</nav>
 <div class="hsearch">{searchbox("q-top","Sök…")}</div></div></header>
