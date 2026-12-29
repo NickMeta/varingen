@@ -75,6 +75,7 @@ PAGES = {}
 PAGES["sophantering"] = dict(
  lead="Vi delar på kärlen, och med lite omtanke från alla blir gården ren och trevlig. Här ser du vad som ska i vilket kärl.",
  body=f"""
+{callout("Nya kärl för förpackningar kommer snart", "<p>Inom kort får vi nya kärl för papper, plast, metall och glas vid sopplatserna. Vi uppdaterar här när vi vet när de kommer.</p><p>Då är det oerhört viktigt att allt sorteras rätt. Styrelsen utreder också om sopplatserna behöver byggas om för att rymma de nya kärlen.</p><p>Tills kärlen är på plats lämnar du förpackningar och tidningar på återvinningsstationen som vanligt.</p>")}
 <div class="grid g2">
  {card('<i class="dot" style="background:#3a3a3a"></i>Restavfall – svart/grått kärl', '<p class="muted">Lägg i väl knuten påse.</p>' + ul(["Dammsugarpåsar","Blöjor och bindor","Kuvert och klisterlappar","Plåster, tops och tandborstar","Tuggummi, fimpar och snus","Annat som inte går att återvinna"]))}
  {card('<i class="dot" style="background:#7b4a2b"></i>Matavfall – brunt kärl', '<p class="muted">Lägg i papperspåsen – aldrig plastpåse.</p>' + ul(["Matrester, kött och fisk","Skal från frukt och grönt","Äggskal","Bröd, ris och pasta","Kaffesump, filter och tepåsar","Mejeriprodukter som blivit för gamla"]))}
@@ -88,7 +89,7 @@ PAGES["sophantering"] = dict(
  <div><b>Grovavfall, möbler, mycket kartong</b><span>Återvinningscentral / städdagens container</span></div>
 </div>
 {callout('Tänk på det här', ul(["Släng aldrig om kärlet är fullt – vänta till efter tömning eller använd ett annat kärl.","Ställ inget bredvid eller ovanpå kärlet. Det lockar fåglar och råttor.","Använd väl knutna påsar, inte stora sopsäckar. Stäng locket.","Osäker? Kolla Täbys sorteringsguide. Styrelsen är ingen skräppolis – vi hjälps åt."]), "warn")}
-{facts([("Hämtas av","Verdis (rullkärl)"),("Tömningsdag", tbd("Tömningsdag för sopkärlen")),("Sorteringsguide",'<a href="https://www.taby.se" rel="noopener">taby.se</a> → Avfall och återvinning'),("Frågor","Din grändvärd eller styrelsen")])}
+{facts([("Hämtas av","Verdis (rullkärl)"),("Tömningsdag","Tisdagar, varje vecka"),("Röd dag på tisdagen","Kärlen kan tömmas dagen efter. Låt dem stå, så kommer Verdis så snart de kan."),("Sorteringsguide",'<a href="https://www.taby.se" rel="noopener">taby.se</a> → Avfall och återvinning'),("Frågor","Din grändvärd eller styrelsen")])}
 """)
 
 PAGES["parkering"] = dict(
@@ -324,6 +325,12 @@ PAGES["kontakt"] = dict(
  lead="Frågor, synpunkter eller felanmälan? Hör av dig – vi svarar så snart vi kan.",
  body=f"""
 {facts([("E-post till styrelsen", '<a href="mailto:varingen@proton.me">varingen@proton.me</a>')])}
+<h2>Utskick via e-post</h2>
+<div class="prose">
+<p>Styrelsen går över till digital kommunikation. Fakturor för föreningsavgiften, nyheter och kallelser till årsstämma och städdagar skickas med e-post, och pappersutskicken upphör. Styrelsearbetet är ideellt, och det sparar mycket arbete med att skriva ut och dela ut post.</p>
+<p><b>Vill du få utskicken till en annan adress, eller har du inte lämnat någon?</b> Mejla <a href="mailto:varingen@proton.me">varingen@proton.me</a> med ditt husnummer, namn på den eller de som ska få utskicken och e-postadress, gärna en per person om ni är två. Saknar vi din adress, skicka den senast 31 januari 2027.</p>
+</div>
+{callout("Så hanterar vi din e-postadress", ul(["Vi använder den bara för föreningens utskick: fakturor, information och kallelser.","Bara styrelsen har tillgång till den. Den publiceras aldrig på hemsidan och lämnas inte ut till någon annan.","Vi sparar den inte längre än nödvändigt. När du flyttar från Väringen tas den bort.","Du kan när som helst be oss visa, ändra eller ta bort dina uppgifter."]))}
 <h2>Styrelsen 2026/27</h2>
 <div class="grid g3 people">
  {card("Emelie Singman, 1C","<p>Ordförande</p>")}
@@ -341,6 +348,8 @@ PAGES["kontakt"] = dict(
 """)
 
 NEWS = [
+ ("December 2026","Nya kärl för förpackningar kommer snart","Kärl för papper, plast, metall och glas kommer inom kort. Då är det oerhört viktigt att allt sorteras rätt.","sophantering"),
+ ("December 2026","Vi går över till e-post","Fakturor, nyheter och kallelser kommer nu via mejl. Vill du ha utskicken till en annan adress? Mejla oss.","kontakt"),
  ("November 2026","Laddstolparna är i drift","Nu kan du ladda elbilen hemma på gården. Här ser du hur du kommer igång.","laddstolpar"),
  ("December 2026","Vattenmätare: grannar tar in offerter","Frivilligt för den som vill förbereda sin mätarplats billigare. Inte en föreningsfråga.","projekt"),
  ("December 2026","Nya parkeringsplatser gäller","Kartan med varje hushålls plats har skickats ut. Gästparkeringarna är till för våra gäster.","parkering"),

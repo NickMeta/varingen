@@ -2,7 +2,6 @@
 
 Visas för medlemmar som 'Information kommer'. Lägg till ?todo i adressen (t.ex. varingen.se/?todo) för att se dem gulmarkerade.
 
-- [ ] Tömningsdag för sopkärlen
 - [ ] Datum för beslut om garageprojektet
 - [ ] Datum för genomförande av garageprojektet
 - [ ] Husnummer i gräsklippningsschemat 2027

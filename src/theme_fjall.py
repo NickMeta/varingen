@@ -10,7 +10,7 @@ GROUPS = [
  ("ny", "Ny & mäklare", "#b7801a", ["ny-har","maklare"]),
 ]
 KEYWORDS = {
- "sophantering":"sopor soptunna sopkärl kärl avfall återvinning matavfall restavfall verdis tömning sophämtning tömningsdag grovsopor",
+ "sophantering":"sopor soptunna sopkärl kärl avfall återvinning matavfall restavfall verdis tömning sophämtning tömningsdag grovsopor tisdag förpackningar papper plast glas metall nya kärl",
  "parkering":"parkera bil p-plats parkeringsplats gäst besök snöskottning snö skotta datumparkering garage skyltning",
  "laddstolpar":"elbil laddning laddbox ladda laddplats laddstolpe hybrid el",
  "grasklippning":"gräsklipparschema gräsklippningsschema klippschema gräsklippare gräs klippa brandgata brandgator brandväg schema",
@@ -19,7 +19,7 @@ KEYWORDS = {
  "forum":"diskussion grannar chatt fråga tråd",
  "projekt":"garage garageprojekt garageprojektet kallförråd förråd verktyg redskap vattenmätare träd häck arborist",
  "dokument":"stadgar protokoll årsstämma stämma motion motioner kallelse underhållsplan pdf regler",
- "kontakt":"styrelse styrelsen mejl mail e-post epost ordförande felanmälan kassör sekreterare",
+ "kontakt":"styrelse styrelsen mejl mail e-post epost ordförande felanmälan kassör sekreterare utskick e-postadress mejladress digital faktura gdpr personuppgifter",
  "historik":"runsten runstenar viking vikingar väring väringar historia runriket",
  "ny-har":"inflyttning inflyttad ny nyinflyttad avgift årsavgift kostnad faktura välkommen medlem",
  "maklare":"mäklare försäljning sälja köpa ägarbyte organisationsnummer underhållsfond",
