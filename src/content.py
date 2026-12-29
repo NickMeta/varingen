@@ -207,11 +207,13 @@ PAGES["tv-bredband"] = dict(
  lead="Kabel-TV från Telia ingår i årsavgiften och levereras via områdets centralantennanläggning.",
  body=f"""
 <div class="grid g3">
- {card("TV-utbud", f"<p>Vi återkommer med information om vilket utbud som ingår. {tbd('Vilket TV-paket och vilka kanaler som ingår', '')}</p>")}
- {card("Bredband", f"<p>Vi återkommer med information om bredband. {tbd('Bredband: leverantör, hastigheter, hur man beställer', '')}</p>")}
+ {card("TV-utbud", f"<p>Föreningen har ett kollektivt avtal med Telia. TV-paketet i avtalet ingår i årsavgiften, så du betalar ingen extra månadsavgift för det.</p><p>Vill du veta exakt vilka kanaler som ingår, kontakta Telia och uppge din adress. {tbd('Aktuellt TV-paket och kanallista enligt avtalet med Telia', '')}</p>")}
+ {card("Kom igång", "<p>Beställ via Telias kundservice eller Mitt Telia och uppge din adress på Runslingan. Säg att tjänsten ingår i föreningens kollektiva avtal.</p><p>Tv-box och fjärrkontroll har tidigare ingått utan engångsavgift.</p><p>Vill du ha fler kanaler eller strömningstjänster kan du lägga till dem själv, på egen bekostnad.</p>")}
  {card("Felanmälan", "<p>Fel i din egen utrustning: kontakta Telias kundservice.</p><p>Fel som gäller hela området: kontakta styrelsen.</p>")}
 </div>
-{callout("Bra att veta", f"<p>Kostnaden för kabel-TV ingår i årsavgiften. {tbd('Bekräfta att inget eget abonnemang behövs för grundutbudet', '')}</p>")}
+<h2>Bredband</h2>
+<p>Bredband ingår inte i föreningens avtal. Varje hushåll väljer och betalar sitt eget abonnemang. {tbd('Bredband: vilka leverantörer och anslutningar som finns i området', '')}</p>
+{facts([("Leverantör","Telia (kollektivt avtal för kabel-TV)"),("Kostnad","Ingår i årsavgiften, ungefär 1 300 kr per hushåll och år inklusive moms"),("Telias kundservice",'<a href="https://www.telia.se/privat/kontakt" rel="noopener">telia.se/privat/kontakt</a>'),("Föreningens kontakt med Telia","Kassören")])}
 """)
 
 PAGES["dokument"] = dict(
